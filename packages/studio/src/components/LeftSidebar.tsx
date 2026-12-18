@@ -21,6 +21,7 @@ import {
   Sparkles,
   Trash2,
   Upload,
+  X,
 } from "lucide-react";
 
 type LeftTab = "scenes" | "assets" | "styles";
@@ -41,6 +42,8 @@ type Props = {
   onSetAudioFromAsset: (asset: AssetEntry, target: "bgm" | "vo") => void;
   onSelectStyle: (style: VideoStyleId) => void;
   onSelectTemplate: (tpl: FrameTemplateId) => void;
+  className?: string;
+  onClose?: () => void;
 };
 
 export const LeftSidebar: React.FC<Props> = ({
@@ -59,6 +62,8 @@ export const LeftSidebar: React.FC<Props> = ({
   onSetAudioFromAsset,
   onSelectStyle,
   onSelectTemplate,
+  className,
+  onClose,
 }) => {
   const [tab, setTab] = useState<LeftTab>("scenes");
   const [search, setSearch] = useState("");
@@ -80,7 +85,23 @@ export const LeftSidebar: React.FC<Props> = ({
   };
 
   return (
-    <aside className="w-[300px] bg-white border-r border-black/8 flex flex-col shrink-0 min-h-0">
+    <aside
+      className={`bg-white border-r border-black/8 flex flex-col shrink-0 min-h-0 ${
+        className ?? "w-[300px]"
+      }`}
+    >
+      {onClose && (
+        <div className="flex items-center justify-between px-3 pt-2.5 pb-1">
+          <span className="text-[12px] font-semibold text-[#1D1D1F]">Library</span>
+          <button
+            onClick={onClose}
+            aria-label="Close Library"
+            className="p-1 rounded-lg hover:bg-[#F5F5F7] text-[#6E6E73] hover:text-[#1D1D1F]"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+      )}
       {/* Segmented Control */}
       <div className="p-3 border-b border-black/6">
         <div className="grid grid-cols-3 bg-[#F5F5F7] p-1 rounded-xl text-[12px] font-medium">

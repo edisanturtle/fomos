@@ -20,6 +20,7 @@ import {
   Sliders,
   Sparkles,
   Trash2,
+  X,
 } from "lucide-react";
 
 export type InspectorTab = "scene" | "audio" | "subtitles" | "export";
@@ -37,6 +38,8 @@ type Props = {
   onGenerateVoice: () => Promise<void>;
   exportJobs: ExportJob[];
   onStartExport: (format: ExportFormat) => Promise<void>;
+  className?: string;
+  onClose?: () => void;
 };
 
 export const RightInspector: React.FC<Props> = ({
@@ -52,6 +55,8 @@ export const RightInspector: React.FC<Props> = ({
   onGenerateVoice,
   exportJobs,
   onStartExport,
+  className,
+  onClose,
 }) => {
   const [promptBusy, setPromptBusy] = useState(false);
   const [promptMsg, setPromptMsg] = useState<string | null>(null);
@@ -86,7 +91,23 @@ export const RightInspector: React.FC<Props> = ({
   };
 
   return (
-    <aside className="w-[360px] bg-white border-l border-black/8 flex flex-col shrink-0 min-h-0">
+    <aside
+      className={`bg-white border-l border-black/8 flex flex-col shrink-0 min-h-0 ${
+        className ?? "w-[360px]"
+      }`}
+    >
+      {onClose && (
+        <div className="flex items-center justify-between px-3 pt-2.5 pb-1">
+          <span className="text-[12px] font-semibold text-[#1D1D1F]">Inspector</span>
+          <button
+            onClick={onClose}
+            aria-label="Close Inspector"
+            className="p-1 rounded-lg hover:bg-[#F5F5F7] text-[#6E6E73] hover:text-[#1D1D1F]"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+      )}
       {/* Tab Bar */}
       <div className="p-3 border-b border-black/6">
         <div className="grid grid-cols-4 bg-[#F5F5F7] p-1 rounded-xl text-[11px] font-medium">
@@ -159,8 +180,8 @@ export const RightInspector: React.FC<Props> = ({
             </div>
 
             {/* Scene Copy & Duration */}
-            <div className="space-y-2.5">
-              <div className="grid grid-cols-2 gap-2">
+            <div className="space-y-2.5 min-w-0">
+              <div className="grid grid-cols-2 gap-2 min-w-0">
                 <div>
                   <label className="text-[11px] font-medium text-[#6E6E73]">Title Prefix</label>
                   <input
