@@ -12,6 +12,6 @@ export const UPLOADS_DIR = path.join(ASSETS_DIR, "uploads");
 export const EXPORTS_DIR = path.join(DATA_DIR, "exports");
 export const VIDEO_ENGINE_ENTRY = path.join(
   ROOT_DIR,
-  "packages/video-engine/src/Root.tsx"
+  "packages/video-engine/dist/Root.js"
 );
 export const SERVER_PORT = Number(process.env.FOMOS_PORT || 4310);
