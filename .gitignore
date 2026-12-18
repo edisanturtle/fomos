@@ -1,0 +1,13 @@
+node_modules/
+dist/
+build/
+.DS_Store
+*.log
+.env
+.env.*
+data/assets/uploads/*
+!data/assets/uploads/.gitkeep
+data/exports/*
+!data/exports/.gitkeep
+data/projects/*
+!data/projects/.gitkeep

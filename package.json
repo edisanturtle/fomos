@@ -1,0 +1,23 @@
+{
+  "name": "fomos",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Fomos — Modular AI-assisted 3D/2D Video Animation Studio (Localhost Editor, Multi-Platform Presets, Remotion Engine & MCP Server)",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,studio -c cyan,magenta \"npm run dev --workspace=@fomos/server\" \"npm run dev --workspace=@fomos/studio\"",
+    "dev:server": "npm run dev --workspace=@fomos/server",
+    "dev:studio": "npm run dev --workspace=@fomos/studio",
+    "build": "npm run build --workspace=@fomos/schema && npm run build --workspace=@fomos/video-engine && npm run build --workspace=@fomos/server && npm run build --workspace=@fomos/studio && npm run build --workspace=@fomos/mcp-server",
+    "typecheck": "npm run typecheck --workspace=@fomos/schema && npm run typecheck --workspace=@fomos/video-engine && npm run typecheck --workspace=@fomos/server && npm run typecheck --workspace=@fomos/studio && npm run typecheck --workspace=@fomos/mcp-server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  }
+}

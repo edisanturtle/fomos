@@ -1,0 +1,248 @@
+import type { FomosProject } from "./types.js";
+
+export function createDefaultProject(): FomosProject {
+  const now = new Date().toISOString();
+  return {
+    id: "do-it-demo",
+    name: "DO IT: Start a Business — Studio Demo",
+    aspectPreset: "reels_9_16",
+    videoStyle: "diorama_3d",
+    frameTemplate: "bambam_kingdom",
+    subtitleStyle: "outlined_gold",
+    defaultModel: "gemini-2.5-pro",
+    fps: 30,
+    brandHandle: "@bambamkingdom • Polinema",
+    brandLabel: "BAMBAM KINGDOM • DO IT",
+    brandLogoUrl: "/assets/sample/bambam_mascot.png",
+    updatedAt: now,
+    audio: {
+      bgmUrl: "/assets/sample/bgm_cafe.mp3",
+      bgmVolume: 0.14,
+      bgmLoop: true,
+      voUrl: null,
+      voVolume: 1.0,
+      voVoiceId: "FGY2WhTYpPnrIDTdsKH5",
+      voLang: "id",
+      voScript:
+        "Punya mimpi buka kafe sendiri? Yuk kenalan sama board game DO IT, Start a Business! Di tiap ronde kamu atur worker, upgrade menu kopi dan kue, sampai rebutan pelanggan!",
+    },
+    subtitles: [
+      {
+        id: "cue-1",
+        start: 0.2,
+        end: 2.8,
+        text: "Punya mimpi buka kafe sendiri?",
+      },
+      {
+        id: "cue-2",
+        start: 3.1,
+        end: 6.2,
+        text: "Cobain serunya strategi di DO IT!",
+      },
+      {
+        id: "cue-3",
+        start: 6.6,
+        end: 10.2,
+        text: "Atur worker, upgrade kopi & kue!",
+      },
+      {
+        id: "cue-4",
+        start: 10.5,
+        end: 14.5,
+        text: "Kumpulkan VP tertinggi dan jadi juara!",
+      },
+    ],
+    scenes: [
+      {
+        id: "scene-hook",
+        title: "Punya kafe ",
+        accent: "sendiri?",
+        pill: "CARA MAIN • 2–4 PEMAIN",
+        durationFrames: 105,
+        prompt:
+          "Opening hook showing the DO IT game box and colorful 4-player cafe map with friendly barista pawns.",
+        modelId: "gemini-2.5-pro",
+        cameraPreset: "hero_tilt",
+        backgroundColor: "#F2EDE4",
+        showTableMap: true,
+        showMeeples: true,
+        assets: [
+          {
+            id: "a-box",
+            url: "/assets/sample/box_front_cover.png",
+            label: "DO IT Game Box",
+            kind: "card",
+            scale: 1,
+          },
+        ],
+        bubbles: [],
+        sfx: [
+          {
+            id: "sfx-1",
+            url: "/assets/sample/sfx_pop.mp3",
+            label: "Pop Intro",
+            offsetFrames: 12,
+            volume: 0.4,
+          },
+        ],
+      },
+      {
+        id: "scene-multimenu",
+        title: "1. Pelanggan ",
+        accent: "Multi-Menu",
+        infoNum: "KOPI + KUE",
+        infoSub: "CEK ATAS→BAWAH • KAFE PALING POPULER",
+        infoBadge: "BELI SEMUA MENU COCOK SEKALIGUS",
+        infoBadgeColor: "#1F6F78",
+        durationFrames: 120,
+        prompt:
+          "Show Kopiih Cafe board with Coffee & Cake upgrade tokens alongside the Rapper customer tile.",
+        modelId: "claude-sonnet-4",
+        cameraPreset: "push_in",
+        backgroundColor: "#F2EDE4",
+        showTableMap: false,
+        showMeeples: false,
+        assets: [
+          {
+            id: "a-cafe",
+            url: "/assets/sample/cafe_coffee_cake.png",
+            label: "Kopiih Cafe Board",
+            kind: "card",
+            scale: 1,
+          },
+          {
+            id: "a-cust",
+            url: "/assets/sample/customer_coffee_cake.png",
+            label: "Rapper Customer",
+            kind: "card",
+            scale: 1,
+          },
+          {
+            id: "a-coffee",
+            url: "/assets/sample/token_menu_coffee.png",
+            label: "Coffee Token",
+            kind: "token",
+            scale: 1,
+          },
+          {
+            id: "a-cake",
+            url: "/assets/sample/token_menu_cake.png",
+            label: "Cake Token",
+            kind: "token",
+            scale: 1,
+          },
+        ],
+        bubbles: [
+          {
+            id: "b-1",
+            text: "Beli Kopi + Kue sekaligus!",
+            position: "bottom-right",
+            delayFrames: 25,
+          },
+        ],
+        sfx: [
+          {
+            id: "sfx-2",
+            url: "/assets/sample/sfx_coins.mp3",
+            label: "Coins",
+            offsetFrames: 20,
+            volume: 0.35,
+          },
+        ],
+      },
+      {
+        id: "scene-cards",
+        title: "2. Loan & ",
+        accent: "Legendary",
+        infoNum: "+3 → 4 KOIN",
+        infoSub: "LUNASI 4 KOIN / KARTU • CAKE LEGEND +1 VP",
+        infoBadge: "STRATEGI MODAL & BONUS",
+        infoBadgeColor: "#8B5A8E",
+        durationFrames: 120,
+        prompt:
+          "Highlight Loan Card (+3 coins, repay 4 at end), CSR Card, and Cake Legend bonus card.",
+        modelId: "gemini-2.5-flash",
+        cameraPreset: "orbit",
+        backgroundColor: "#F2EDE4",
+        showTableMap: false,
+        showMeeples: false,
+        assets: [
+          {
+            id: "a-legend",
+            url: "/assets/sample/legendary_card_sample.png",
+            label: "Cake Legend Card",
+            kind: "card",
+            scale: 1,
+          },
+          {
+            id: "a-csr",
+            url: "/assets/sample/csr_card_sample.png",
+            label: "CSR Card",
+            kind: "card",
+            scale: 1,
+          },
+          {
+            id: "a-loan",
+            url: "/assets/sample/loan_card_sample.png",
+            label: "Loan Card",
+            kind: "card",
+            scale: 1,
+          },
+        ],
+        bubbles: [
+          {
+            id: "b-2",
+            text: "Pinjam +3 → Lunasi 4 koin!",
+            position: "bottom-left",
+            delayFrames: 20,
+          },
+        ],
+        sfx: [
+          {
+            id: "sfx-3",
+            url: "/assets/sample/sfx_pop.mp3",
+            label: "Card Flip",
+            offsetFrames: 15,
+            volume: 0.38,
+          },
+        ],
+      },
+      {
+        id: "scene-winner",
+        title: "3. Papan ",
+        accent: "Indikator",
+        infoNum: "4 WARNA",
+        infoSub: "VP • LOAN • UPGRADE • POPULARITAS",
+        infoBadge: "TOTAL VP TERTINGGI = JUARA!",
+        infoBadgeColor: "#182430",
+        durationFrames: 120,
+        prompt:
+          "Top-down view of the Indicator Board with all 4 player colors tracking final scores.",
+        modelId: "gemini-2.5-pro",
+        cameraPreset: "top_down",
+        backgroundColor: "#F2EDE4",
+        showTableMap: false,
+        showMeeples: true,
+        assets: [
+          {
+            id: "a-ind",
+            url: "/assets/sample/indicator_board_basic.png",
+            label: "Indicator Board",
+            kind: "board",
+            scale: 1,
+          },
+        ],
+        bubbles: [],
+        sfx: [
+          {
+            id: "sfx-4",
+            url: "/assets/sample/sfx_fanfare.mp3",
+            label: "Winner Fanfare",
+            offsetFrames: 15,
+            volume: 0.38,
+          },
+        ],
+      },
+    ],
+  };
+}
