@@ -21,11 +21,14 @@ Fomos is a modular, local-first 2D/3D animation studio for producing short video
 git clone https://github.com/edisanturtle/fomos.git
 cd fomos
 npm ci
+npx tsc -b packages/schema packages/video-engine packages/server packages/mcp-server --force
 npm run build
 npm run dev
 ```
 
 Open the [Studio](http://localhost:5173). The API health endpoint is [localhost:4310/api/health](http://localhost:4310/api/health). Build first because internal packages reference compiled `dist/` output.
+
+The TypeScript `--force` command rebuilds the checked-in incremental compiler cache so declarations in `dist/` are actually generated in a clean clone.
 
 1. Choose or create a project, select an aspect ratio and style, and add a scene.
 2. Configure text, camera, assets, timing, frame, audio and subtitles.

@@ -21,11 +21,14 @@ Fomos adalah studio animasi 2D/3D modular untuk membuat video pendek dan konten 
 git clone https://github.com/edisanturtle/fomos.git
 cd fomos
 npm ci
+npx tsc -b packages/schema packages/video-engine packages/server packages/mcp-server --force
 npm run build
 npm run dev
 ```
 
 Buka [Studio](http://localhost:5173). API berada di [localhost:4310/api/health](http://localhost:4310/api/health). Build awal diperlukan karena paket internal menggunakan output `dist/`.
+
+Perintah TypeScript dengan `--force` membangun ulang cache kompilasi yang terikut Git agar deklarasi di `dist/` benar-benar tersedia pada clone bersih.
 
 1. Pilih atau buat proyek, pilih rasio dan gaya, lalu tambahkan scene.
 2. Atur teks, kamera, aset, timing, frame, audio dan subtitle.
